@@ -1,192 +1,121 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 body{
-    font-family:'Poppins',sans-serif;
-    background:#efe8db;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    background:#eee8df;
     min-height:100vh;
-}
-
-
-
-.container{
-    width:100%;
     display:flex;
-    justify-content:center;
+    justify-content:space-between;
     align-items:center;
+    padding:0 80px;
 }
 
+/* ---------- Common Menu ---------- */
 
-
-.navbar{
-    width:650px;
-    height:120px;
-    background:#000;
-    border-radius:35px;
-    display:flex;
-    justify-content:space-evenly;
-    align-items:center;
-    padding:0 20px;
-    box-shadow:0 15px 35px rgba(0,0,0,.20);
-    margin:40px auto 170px auto;   /* Changed */
-}
-
-
-
-.nav-item{
-
-    position:relative;
-    width:110px;
-    height:90px;
+.menu{
     display:flex;
     flex-direction:column;
-    justify-content:center;
-    align-items:center;
-   text-decoration:none;
-    color:#fff;
-    border-radius:25px;
-    overflow:hidden;
-    transition:.4s ease;
+    gap:18px;
 }
 
-
-.nav-item::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:#ffffff;
-    border-radius:25px;
-    transform:scale(0);
-    transition:.35s ease;
-    z-index:0;
-}
-
-.nav-item:hover::before{
-    transform:scale(1);
-}
-.nav-item.active::before{
-    transform:scale(1);
-}
-
-.icon{
-    position:relative;
-    z-index:1;
-    font-size:34px;
-    transition:.35s;
-}
-
-
-.nav-item span{
-    position:relative;
-    z-index:1;
-    margin-top:8px;
-    font-size:14px;
-    font-weight:600;
-    letter-spacing:1px;
-    transition:.35s;
-}
-
-.nav-item:hover{
-    color:#000;
-}
-
-.nav-item.active{
-    color:#000;
-}
-
-.nav-item:hover .icon{
-    transform:translateY(-4px) scale(1.08);
-}
-
-.nav-item:hover span{
-    transform:translateY(2px);
-}
-
-
-.nav-item:active{
-    transform:scale(.95);
-}
-
-.bottom-nav{
-   position:fixed;
-    bottom:180px;
-    left:50%;
-    transform:translateX(-50%);
-    width:650px;
-    background:#fff;
-    border-radius:35px;
-    padding:18px;
+.menu-box{
+    width:75px;
+    height:75px;
+    border-radius:18px;
     display:flex;
-    justify-content:space-around;
     align-items:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.18);
-}
-
-.bottom-item{
-    width:110px;
-    height:90px;
+    justify-content:center;
     text-decoration:none;
+    position:relative;
+    overflow:visible;
+    transition:.35s;
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+.menu-box i{
+    font-size:30px;
+    transition:.35s;
+}
+
+/* ---------- Left Menu ---------- */
+
+.left-menu .menu-box{
+    background:#fff;
+}
+
+.left-menu .menu-box i{
+    color:#777;
+}
+
+.left-menu .menu-box:hover{
+    transform:scale(1.12);
+}
+
+.left-menu .menu-box:hover i{
     color:#000;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    border-radius:25px;
-   transition:.35s;
 }
 
-.bottom-item i{
-    font-size:32px;
-   margin-bottom:10px;
-}
+/* ---------- Right Menu ---------- */
 
-.bottom-item span{
-    font-size:14px;
-    font-weight:600;
-   letter-spacing:1px;
-}
-
-.bottom-item:hover{
+.dark{
     background:#000;
+}
+
+.dark i{
+    color:#bfbfbf;
+}
+
+.dark:hover{
+    transform:scale(1.12);
+}
+
+.dark:hover i{
     color:#fff;
 }
 
+/* ---------- Tooltip Common ---------- */
 
-@media(max-width:768px){
-    .navbar{
+.menu-box span{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    padding:8px 16px;
+    border-radius:8px;
+    background:#111;
+    color:#fff;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    white-space:nowrap;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+}
 
-        gap:6px;
-        padding:12px;
+/* ---------- Left Tooltip ---------- */
 
-    }
+.left-menu .menu-box span{
+    left:95px;
+}
 
-    .nav-item{
+.left-menu .menu-box:hover span{
+    opacity:1;
+    visibility:visible;
+    left:105px;
+}
 
-        width:80px;
-        height:75px;
+/* ---------- Right Tooltip ---------- */
 
-    }
+.right-menu .menu-box span{
+    right:95px;
+}
 
-    .icon{
-
-        font-size:25px;
-
-    }
-
-    .nav-item span{
-
-        font-size:11px;
-
-    }
-
+.right-menu .menu-box:hover span{
+    opacity:1;
+    visibility:visible;
+    right:105px;
 }
